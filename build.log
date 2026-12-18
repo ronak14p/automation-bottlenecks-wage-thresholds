@@ -1,0 +1,16 @@
+✔ [2272/2273] Built AutomationBottlenecks (1.6s)
+Build completed successfully (2273 jobs).
+lake env lean AutomationBottlenecks/Core.lean
+PASS AutomationBottlenecks/Core.lean
+lake env lean AutomationBottlenecks/Dividend.lean
+PASS AutomationBottlenecks/Dividend.lean
+lake env lean AutomationBottlenecks/Growth.lean
+PASS AutomationBottlenecks/Growth.lean
+lake env lean AutomationBottlenecks/Impact.lean
+PASS AutomationBottlenecks/Impact.lean
+lake env lean AutomationBottlenecks/Limits.lean
+PASS AutomationBottlenecks/Limits.lean
+lake env lean AutomationBottlenecks/Phase.lean
+PASS AutomationBottlenecks/Phase.lean
+lake env lean AutomationBottlenecks.lean
+PASS AutomationBottlenecks.lean

@@ -1,0 +1,549 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{RGB}{23,60,76}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Ronak Patel \quad / \quad Avon Labs}
+\fancyhead[R]{\small\color{ink} Automation and wages}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{thm}{Theorem}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sh}{s_L}
+\newcommand{\ac}{A_C}
+\newcommand{\al}{A_L}
+\newcommand{\imp}{\Longrightarrow}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\scshape Superintelligence and the Global Economy \quad I}\\[17pt]
+{\LARGE\bfseries\color{ink} When Does Automation Lower Wages?\\[5pt]
+Two Thresholds in a Compute Economy}\\[14pt]
+{\large Ronak Patel}\\[3pt]Avon Labs
+\end{center}
+\begin{abstract}
+A vanishing labor share can accompany rising, stable, or collapsing wages.
+In a constant-elasticity task economy, let $C$ denote compute and $\eps$
+the measure of tasks reserved for labor. As $C$ grows without bound and
+$\eps$ tends to zero, complementary tasks give two distinct scales.
+Labor's share vanishes exactly when $\eps C^{1-\sigma}\to0$. Conditional on
+this event, wages vanish exactly when $\eps C\to0$. The gap between the
+critical exponents is the substitution elasticity $\sigma$. We give
+finite-stock bounds, identify the wage effect of a marginal reassignment,
+and classify discrete capital accumulation at fixed automation. A
+complementary technology caps output, yet its interior steady state can
+disappear at low reinvestment. In the wage-collapse region, the fraction
+of compute income needed to fund a fixed consumption floor tends to zero.
+The main results are machine-checked in Lean.
+\end{abstract}
+
+\section{Introduction}
+Suppose computing capacity quadruples and the mass of tasks left to people
+halves. Does labor lose income share, purchasing power, or both?
+Even in a competitive economy where factor prices equal marginal products,
+distribution and purchasing power move on different scales. At elasticity
+one half, repeating this experiment holds the limiting labor share inside
+the unit interval while wages grow without bound. Reducing the residual
+mass by a factor of four each time instead leads to a finite wage and a
+vanishing share.
+
+The distinction matters for interpreting growth driven by very capable
+machines. Labor income per person is the product of a fraction and output
+per person. Along an automation path both can move by orders of magnitude.
+The object of this paper is to identify exactly which changes offset one
+another. We separate a comparison across paths, a local change holding
+stocks fixed, and a saving recursion holding assignment fixed. Each
+experiment answers a different economic question.
+
+\section{Prior work and the production experiment}
+Baumol (1967) shows how uneven productivity growth can raise the cost
+of labor-intensive services relative to goods produced in faster-growing
+sectors. Here the human tasks play the role of the slower sector.
+Zeira (1998) studies the adoption of machines that replace labor in
+production. Acemoglu and Restrepo (2018) analyze automation alongside
+the creation of new labor tasks. Aghion, Jones and Jones (2019) connect
+automation and growth to the increasing expenditure weight of activities
+that are hard to improve. Nordhaus (2021) studies substitution and the
+prospects for a growth singularity. The closest question is the race
+between automation and capital accumulation in Korinek and Suh (2024).
+They distinguish task-complexity scenarios and examine wage collapse.
+
+We take the assignment as given and isolate two joint-limit tests, with
+their constants and converses, in a homogeneous two-block specialization.
+This permits comparisons even when paths have no constant growth rate.
+The interpretation of automation as an assignment is important. A task
+moved into the compute block must use compute. If firms could freely
+choose the cheaper input on every eligible task, the allocation and
+marginal experiment could change. We make no priority claim for CES
+aggregation, the bottleneck mechanism, or the race between accumulation
+and automation.
+
+\subsection*{Technology and prices}
+Tasks have unit total measure. A block of measure $\theta\in(0,1)$ uses
+compute and the remaining $\eps=1-\theta$ uses labor. Productivities
+$\ac,\al$ and stocks $C,L$ are strictly positive. Write
+$X=\ac C$, $H=\al L$, $x_C=X/\theta$, $x_L=H/\eps$. For elasticity
+$\sigma>0$ set $q=1/\sigma$ and $\rho=1-q$. Except where stated, $\rho\ne0$.
+With uniform inputs within blocks, the integral power mean reduces to
+\[
+ Y=(\theta x_C^\rho+\eps x_L^\rho)^{1/\rho}
+  =(a C^\rho+b)^{1/\rho},\qquad
+ a=\theta^q\ac^\rho,\quad B=H^\rho,\quad b=\eps^q B .
+\]
+Uniformity is also efficient within each block. Jensen's inequality
+maximizes the integral for $0<\rho<1$ and minimizes it for $\rho<0$,
+when the outer power reverses order. The formal model starts at the
+reduced form. At $\rho=0$ we use the geometric mean
+$Y=x_C^\theta x_L^\eps$. Prices use final output as numeraire.
+
+\begin{thm}[Accounting and comparative statics]
+For fixed assignment the technology has constant returns and
+\[
+ w=\al(\eps Y/H)^q,\qquad R=\ac(\theta Y/X)^q,\qquad
+ \sh=\frac{wL}{Y}=\frac{b}{a C^\rho+b},\qquad
+ \frac{RC}{Y}=1-\sh .
+\]
+Here $w=Y_L$, $R=Y_C$ and $wL+RC=Y$. Output and wages rise strictly
+with $C$. Labor's share falls strictly for $\rho>0$ and rises strictly
+for $\rho<0$.
+\end{thm}
+
+\begin{proof}
+Scaling both stocks by $\lambda>0$ multiplies the inner sum by
+$\lambda^\rho$. Taking the outer power scales output by $\lambda$.
+Differentiation gives $R=a C^{\rho-1}Y^{1-\rho}$ and
+$w=(b/L)Y^{1-\rho}$ since $b_L=\rho b/L$. Multiplication by stocks
+and division by $Y$ give the shares and exhaustion. The map
+$C\mapsto C^\rho$ and the outer power are both increasing or both
+decreasing. Their composition with the positive affine map increases.
+Since $q>0$, so does $w$. The denominator of $\sh$ moves with $C^\rho$.
+\end{proof}
+
+\section{Fixed automation}
+Following Baumol (1967), we ask how a block with stagnant productivity
+limits aggregate growth. Under complementarity, the fixed human block
+imposes a finite ceiling even as compute becomes arbitrarily abundant.
+\begin{thm}[Divergence and the Baumol ceiling]
+Hold $\theta,L,\ac,\al$ fixed and let $C\to\infty$. If $\rho>0$, then
+\[
+ C^\rho\sh\longrightarrow b/a,\qquad
+ \frac{w}{C^q}\longrightarrow \frac bL (a^{1/\rho})^q,\qquad
+ \sh\to0,\quad w\to\infty.
+\]
+If $\rho<0$, every finite stock satisfies $Y<Y_{\max}$ and
+\[
+ Y\to Y_{\max}=b^{1/\rho}=\eps^{-1/(1-\sigma)}H,\qquad
+ \sh\to1,\qquad w\to Y_{\max}/L .
+\]
+\end{thm}
+\begin{proof}
+Divide the inner sum by $C^\rho$ to obtain
+\[
+ \frac YC=(a+b/C^\rho)^{1/\rho},\qquad
+ C^\rho\sh=\frac{b}{a+b/C^\rho}.
+\]
+For $\rho>0$, $b/C^\rho\to0$ and $w/C^q=(b/L)(Y/C)^q$.
+Both scaled limits are strictly positive. For $\rho<0$, $aC^\rho$
+is positive and tends to zero. The outer power is strictly decreasing
+and continuous at $b>0$, giving the strict bound and its sharpness.
+Substitution into the share and wage gives the stated limits, using
+$q/\rho=1/(\sigma-1)$.
+\end{proof}
+
+The wage and share need not move together even before automation changes.
+For example, when $\sigma=2$, the wage grows asymptotically as the square
+root of compute. The labor share decays as the reciprocal square root
+of compute, $\sh\sim (b/a)C^{-1/2}=(b/a)/\sqrt C$. With
+$\sigma=1/2$ the ceiling is $H/\eps^2$. A fixed small block can permit
+large output while ruling out unbounded growth. Neither calculation
+identifies the limiting wage when the size of the block changes.
+
+\section{Two thresholds along an automation path}
+Now take arbitrary sequences $C\to\infty$ and $\eps\to0$ through the
+interior, holding productivities and labor fixed. Time indices are
+suppressed. Define
+\[
+ \eta=\eps C^{1-\sigma},\qquad \zeta=\eps C,\qquad
+ u=B\eta^q,\qquad a_0=\ac^\rho .
+\]
+The identities $q(1-\sigma)=-\rho$ and $q>0$ give the exact reduction
+\begin{equation}\label{eq:reduction}
+ \sh=\frac{u}{a+u},\qquad V=\frac YC=(a+u)^{1/\rho},
+ \qquad w=\frac BL(\zeta V)^q .
+\end{equation}
+In particular $a\to a_0>0$. The following finite bounds retain the
+dependence of $a$ on assignment.
+
+\begin{thm}[Finite-stock bounds]
+At any interior allocation let $M=\max(a,u)$ and let $v_-,v_+$ be the
+smaller and larger of $M^{1/\rho},(2M)^{1/\rho}$. Then
+\[
+ \frac{u}{2M}\le\sh\le\frac uM,\qquad
+ v_-\le V\le v_+,\qquad
+ \frac BL(\zeta v_-)^q\le w\le\frac BL(\zeta v_+)^q .
+\]
+\end{thm}
+\begin{proof}
+$M\le a+u\le2M$. Inverting the denominator reverses order. The power
+$1/\rho$ reverses order precisely for complements. Taking the two
+endpoints in increasing order therefore works in both regimes.
+Equation~\eqref{eq:reduction} transfers these bounds to wages. For
+$u\le a$ one can simply put $M=a$ throughout.
+\end{proof}
+
+\begin{thm}[Share boundary]
+Along the joint limit, $\sh\to0$ if and only if $\eta\to0$. In this
+case $V\to\ac$. For $\eta\to\eta_\infty\in(0,\infty)$,
+\[
+ \sh\to\frac{B\eta_\infty^q}{a_0+B\eta_\infty^q}\in(0,1),\qquad
+ V\to(a_0+B\eta_\infty^q)^{1/\rho},\qquad w\to\infty .
+\]
+For complements, if $\eta\to\infty$, then $\sh\to1$ and $w\to\infty$.
+For substitutes $\eta\to0$ automatically.
+\end{thm}
+\begin{proof}
+For every finite $\eta$ limit the first two identities in
+\eqref{eq:reduction} pass to the limit by continuity. Conversely,
+$\eta=[a\sh/(B(1-\sh))]^{1/q}$. At a positive finite limit of $\eta$,
+output grows proportionally to compute, so $w=\sh Y/L$ diverges.
+For $\eta\to\infty$, write $\sh=(1+a/u)^{-1}$. With $\rho<0$ both
+$aC^\rho$ and $\eps^q B$ vanish, so output diverges as well. Finally
+$\sigma>1$ gives $C^{1-\sigma}\to0$.
+\end{proof}
+
+\begin{thm}[Wage boundary]
+Conditional on $\sh\to0$, $w\to0$ if and only if $\zeta\to0$, and
+$\zeta\to\infty$ implies $w\to\infty$. Without conditioning,
+$\zeta\to m\in[0,\infty)$ implies $\sh\to0$ and
+\[
+ w\to w_*(m)=\al\left(\frac{\ac m}{\al L}\right)^{1/\sigma}.
+\]
+For $0<\sigma<1$, powers $\eps=C^{-p}$ with $1-\sigma<p<1$
+yield $\sh\to0$ and $w\to\infty$. The interval has width $\sigma$.
+\end{thm}
+\begin{proof}
+Under share collapse $V\to\ac>0$. Use the last identity in
+\eqref{eq:reduction} and its inverse $\zeta=(wL/B)^{1/q}/V$.
+For bounded convergent $\zeta$, $\eta=\zeta C^{-\sigma}\to0$ automatically.
+The constant follows from $B/L=\al/H^q$. Finally the powers of $C$
+in $\eta,\zeta$ are $1-\sigma-p$ and $1-p$, respectively. Their
+opposite signs establish the corridor. The midpoint $p=1-\sigma/2$
+is an interior witness for every complementary elasticity.
+\end{proof}
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Residual exponent $p>0$ & $\sh$ limit & Wage limit & $Y/C$ limit\\
+\midrule
+$p<1-\sigma$ & $1$ & $\infty$ & $0$\\
+$p=1-\sigma$ & $B/(a_0+B)$ & $\infty$ & $(a_0+B)^{1/\rho}$\\
+$1-\sigma<p<1$ & $0$ & $\infty$ & $\ac$\\
+$p=1$ & $0$ & $w_*(1)$ & $\ac$\\
+$p>1$ & $0$ & $0$ & $\ac$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The first two rows require complements. The zero in the first
+row follows directly from $u\to\infty$ and $1/\rho<0$. For the other
+rows the computation applies to both CES regimes. These power paths are
+a convenient parametrization. For example, $\eps=(\log C)/C$ also gives
+divergent wages and a vanishing share since $\log C=o(C^\sigma)$.
+
+\paragraph{Why the boundaries separate.}
+Compute income and labor income depend on relative contributions to the
+CES sum. This determines the first threshold. After the compute term
+dominates, output is asymptotically linear in compute. The wage depends
+on output per unit of effective labor multiplied by the remaining task
+mass, all raised to $q$. The product $\eps C$ therefore sets the second
+threshold. Elasticity still determines the speed of the wage response
+and the wage level at the boundary.
+
+\section{The local impact of automation}
+Hold $C,L,\ac,\al$ fixed and reassign a marginal task to compute.
+Write $z=x_C/x_L$. Both intensities change during this experiment.
+
+\begin{thm}[Assignment-dependent cutoff]
+For $\rho\ne0$ the log wage derivative is
+\[
+ \frac{\dd\log w}{\dd\theta}
+ =\frac{q}{\rho\eps}\,
+ \frac{(\eps-\rho)z^\rho-\eps}{\theta z^\rho+\eps}.
+\]
+If $\eps>\rho$, its sign is the sign of $z-z_*$, where
+\[
+ z_*=\left(\frac{\eps}{\eps-\rho}\right)^{1/\rho}.
+\]
+If $\eps\le\rho$, the derivative is strictly negative for all finite
+positive $z$. At $\sigma=1$ the derivative is $\log z-1/\eps$ and
+the cutoff is $\exp(1/\eps)$.
+\end{thm}
+\begin{proof}
+Write $D=\theta^q X^\rho+\eps^q H^\rho$. Then
+$D'=q(x_C^\rho-x_L^\rho)$. From
+$\log w=q\log\eps+\log(B/L)+(q/\rho)\log D$ one obtains
+\[
+ -\frac q\eps+\frac{q^2}{\rho}
+ \frac{z^\rho-1}{\theta z^\rho+\eps}.
+\]
+The first term is the direct loss of tasks and the second is the wage
+effect of the change in output. Collect terms using $q+\rho=1$.
+When $\eps>\rho$, the numerator inside the fraction in the theorem is
+$(\eps-\rho)(z^\rho-z_*^\rho)$. For $\rho<0$, both the comparison of
+powers and division by $\rho$ reverse the sign. For $\rho>0$ neither
+does. When $\eps\le\rho$, the numerator is strictly negative and
+$\rho$ is positive. In the geometric case $\log w=\log(\eps/L)+
+\theta\log x_C+\eps\log x_L$. Differentiation cancels the two
+within-block intensity terms. Strict monotonicity of the exponential
+gives the cutoff.
+\end{proof}
+
+For $\sigma=1/2$ the formula becomes $z_*=1+1/\eps$. At $\theta=1/2$
+this is three. Moving from $z=2$ to $z=4$ reverses the sign. For
+$\sigma=2$ and $\theta\ge1/2$, even very high intensity cannot reverse
+the wage loss from another assignment. A cutoff indexed by elasticity
+alone would miss this dependence on the extent of automation.
+
+There is no inconsistency between a positive local effect at high
+intensity and wage collapse on a path. In the collapse region
+$z=\ac\zeta/(\theta H)\to0$ even though the aggregate stock diverges.
+The scarcity of remaining tasks raises labor input per residual task.
+
+\section{Compute accumulation at fixed assignment}
+Let $0<k,\delta<1$ denote the saving and depreciation rates. At fixed
+$\theta$ write
+\[
+ C_{n+1}=F(C_n)=(1-\delta)C_n+kY(C_n),\quad C_0>0,\qquad
+ \gamma=k a^{1/\rho}=k\ac\theta^{q/\rho}.
+\]
+The same number $\gamma$ plays opposite roles in the two regimes.
+
+\begin{thm}[Global dynamics]
+Whenever $a<(\delta/k)^\rho$, the unique positive fixed point is
+\[
+ C_*=\left(\frac b{(\delta/k)^\rho-a}\right)^{1/\rho}.
+\]
+Every positive path converges monotonically to it. The complete
+classification is
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Positive attractor & No positive fixed point\\
+\midrule
+$\rho<0$ & $\gamma>\delta$ & $\gamma\le\delta$: decreasing to zero\\
+$\rho>0$ & $\gamma<\delta$ & $\gamma\ge\delta$: increasing to infinity\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $\rho<0$, $C_n\le\max(C_0,kY_{\max}/\delta)$ for all $n$.
+For $\rho>0$ and $\gamma\ge\delta$,
+$C_n\ge C_0(1+\gamma-\delta)^n$, with a divergent geometric bound
+when $\gamma>\delta$.
+\end{thm}
+\begin{proof}
+$F$ is increasing and continuous on the positive half-line and preserves
+positivity. The average product $V(C)=(a+b/C^\rho)^{1/\rho}$
+decreases strictly in both cases. With complements the inner expression
+increases and the outer power decreases. With substitutes the inner
+expression decreases and the outer power increases.
+A fixed point solves $V=\delta/k$, equivalently
+$b/C^\rho=(\delta/k)^\rho-a$. This gives the existence test, formula
+and uniqueness. Taking powers reverses the parameter test for complements.
+
+Below a positive fixed point $F(C)>C$ and $F(C)\le C_*$, with reversed
+inequalities above. Monotone convergence and continuity identify the
+positive limit. For complements $kV<\gamma$ everywhere, hence when
+$\gamma\le\delta$ the path decreases to a nonnegative limit. Any positive
+limit would be fixed. The uniform bound follows by induction since
+$(1-\delta)M+kY_{\max}\le M$ for the stated maximum $M$.
+
+For substitutes $kV>\gamma$ everywhere. When $\gamma\ge\delta$ this
+gives strict growth and iteration yields the bound. Even at equality a
+bounded increasing path would converge to a positive fixed point, which
+has already been excluded.
+\end{proof}
+
+\paragraph{A boundary example.}
+Complementarity prevents takeoff at fixed assignment, but output
+boundedness alone cannot ensure a positive steady state. Take $\rho=-1$,
+$\theta=1/2$, $\ac=1/4$, $H=1/4$. Then $a=b=1$, $Y=C/(1+C)$. At
+$k=\delta=1/2$ every positive stock shrinks. At $k=1/2,\delta=1/4$
+the steady state is one. In both cases the ceiling is one.
+
+\section{A compute dividend}
+Return to the joint limit. Suppose workers own no compute and receive
+the same dividend per unit of labor. Let $K=RC/L=(1-\sh)Y/L>0$ denote
+gross compute income per worker. Transfers are contemporaneous and
+costless. Saving and replacement investment have no prior claim in this
+accounting exercise.
+
+\begin{thm}[Fiscal feasibility]
+For a fixed consumption target $f>0$ and a nonnegative rate $\tau$,
+\[
+ w+\tau K\ge f\quad\Longleftrightarrow\quad
+ \tau\ge \tau_{\min}=\max\{0,(f-w)/K\}.
+\]
+A rate in $[0,1]$ exists exactly when $f\le w+K=Y/L$. If
+$\eps C\to0$ along the joint limit, then
+\[
+ \frac{Y}{L}\sim\frac{\ac}{L}C\to\infty,\qquad
+ K\to\infty,\qquad \tau_{\min}\to0 .
+\]
+\end{thm}
+\begin{proof}
+Divide the budget inequality by $K>0$ after subtracting wages, and impose
+nonnegativity. Evaluate at one for feasibility. Theorems 4 and 5 give
+$Y/C\to\ac$, $\sh\to0$, $w\to0$. Hence $K$ diverges and the required
+shortfall per worker tends to $f$. The ratio and its positive part
+vanish.
+\end{proof}
+
+The limit is a statement about the tax base. It does not imply that the
+aggregate transfer is negligible relative to workers' needs. In fact
+$\tau_{\min}K\to f$ for fixed $f>0$. The calculation also gives
+$C\tau_{\min}\to fL/\ac$ since $K/C\to\ac/L$. This rate calculation
+is an explanatory consequence. A policy that changes accumulation,
+ownership or prices requires a separate equilibrium analysis.
+
+\section{Quantitative illustration and scope}
+Set $\ac=\al=L=1$, $C=10^8$, $\eps=C^{-p}$ and $f=1$. Each row is
+a separate allocation. Entries use five significant digits or fewer,
+with \code{e} indicating a decimal exponent. A displayed value of one
+may reflect rounding. The transfer calculation uses unrounded prices.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$\sigma$ & $p$ & $\sh$ & $w$ & $Y/C$ & $\tau_{\min}$\\
+\midrule
+\input numbers.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+
+At elasticity one half the first and third rows give almost the same
+wage. Labor receives almost all output in the first row and roughly one
+part in ten thousand in the third. At the balanced exponent $p=1/2$,
+the wage exceeds both because a substantial share survives while output
+is already of the same order as compute. At $p=1.25$ the two economies
+have nearly identical output per unit of compute, yet the wage is a
+thousand times higher with substitutes. For $p>1$, equation~\eqref{eq:reduction}
+and $V\to1$ give $w\sim C^{-(p-1)/\sigma}$. At $\sigma=2$ and
+$p=1.25$ the decay is only $C^{-1/8}$, explaining the wage of $0.1$
+at $C=10^8$. In both $p=1.25$ rows, $V-1=O(\eps+u)=o(w)$, so
+$C\tau_{\min}=(1-w)/(V-w/C)=1+O(w)$ for large $C$.
+
+\subsection*{Limitations and interpretation}
+Superintelligence motivates the concurrent expansion of compute and
+task coverage. The analysis assigns no date, probability, capability
+index or endogenous research law to that event. The joint limits
+condition on diverging stocks. The saving recursion holds automation
+fixed and does not establish which joint paths are implementable.
+Labor supply, population and productivities remain fixed. A change in
+the task measure, block productivity or feasible input set can move the
+boundaries. Competitive factor shares measure functional distribution
+and do not identify household inequality.
+
+The elasticity-one calculation concerns a local derivative. The
+nonzero-power asymptotics are pointwise in elasticity and need not be
+uniform near one. At the exact endpoint $\eps=0$ the assignment no
+longer has a human block. All joint limits here approach through
+positive residual masses. A finite positive limiting wage is therefore
+a statement about a sequence of marginal products. It is not a price
+claim for an economy with no human tasks.
+
+\section{Formalization and reproducibility}
+The Lean development uses real powers and limits in the order topology.
+All declarations below are in namespace \code{AB}. File stems refer to
+\code{AutomationBottlenecks/} with extension \code{.lean}. Lean uses
+$r=\rho$, $l=L$, $s=k$, $d=\delta$. The path parameter $a$ is the
+limit $a_0$ and the sequence $A$ is the varying compute coefficient.
+The path parameter $b$ denotes $B$ before multiplication by $\eps^q$.
+Lean's \code{W} takes labor and its coefficient as separate inputs.
+By \code{laborMarginal}, it equals the competitive marginal product
+when the coefficient varies with labor as $b_0 L^\rho$ for fixed $b_0$.
+For \code{wage} in Phase and Dividend this means setting
+$B=(\al L)^\rho$, so the coefficient passed to \code{W} is $\eps^q B$.
+The sequence \code{c} denotes compute.
+For the local derivative, the arguments are effective totals $X,H$ and
+the compute stock in the reduced expression is normalized to one.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}lp{1.10in}>{\raggedright\arraybackslash}p{4.28in}@{}}
+\toprule
+Result & File & Declarations\\
+\midrule
+1 & Core & \code{marginal, laborMarginal, scale, accounts, rising, wageRises, shareOrder}\\
+2 & Limits & \code{ceiling, trapLimits, fixedBoom}\\
+ & Dividend & \code{coefficient}\\
+3 & Limits & \code{scaling, normalizedShare, wageScale, envelope, globalEnvelope, finiteBounds}\\
+ & Core & \code{ratio}\\
+4 & Phase & \code{actualPath, balanced, balancedWage, breach, substitute, abundant, dominance}\\
+ & Dividend & \code{interior, exactBreach}\\
+ & Root & \code{balancedWitness, dominanceWitness}\\
+5 & Phase & \code{finiteZeta, stabilization, corridor}\\
+ & Dividend & \code{gap, powers, powerPath, powerCorridor, wageConstant, exactCollapse}\\
+ & Root & \code{corridorWitness}\\
+6 & Impact & \code{intensity, impact, signRule, alwaysFalls, cobb, cobbSign}\\
+7 & Growth & \code{down, fixed, uniqueRoot, boundary, attraction, sides, extinction, uniformTrap, takeoff, exponential}\\
+8 & Dividend & \code{rentPos, minimumRate, feasible, collapse}\\
+ & Phase & \code{breach, finiteZeta}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Root denotes \code{AutomationBottlenecks.lean}. For $\sigma=1/2$
+and $C_n=n+2$, the three witnesses above use $p=1/2,1/4,3/4$,
+respectively. The formal results are
+composed as listed, with equivalent constants sometimes left in
+coefficient form. The continuum interpretation, Jensen argument,
+geometric-mean specification, elementary changes of units, other illustrative
+paths and the additional transfer-rate calculation are expository.
+The power-path table specializes the limits algebraically. The author's
+companion script \code{verify\_primary.py} computes the numerical table.
+The referee's independent script \code{verify\_independent.py} derives
+prices from the primitive technology and checks each row separately.
+The proof audit checks dependencies of each theorem individually. It
+cannot validate the choice of economic assumptions.
+
+\section*{References}
+\noindent Acemoglu, Daron, and Pascual Restrepo (2018).
+The race between man and machine: Implications of technology for growth,
+factor shares, and employment. \emph{American Economic Review} 108(6), 1488--1542.
+\href{https://doi.org/10.1257/aer.20160696}{doi:10.1257/aer.20160696}.
+
+\medskip\noindent Aghion, Philippe, Benjamin F. Jones, and Charles I. Jones (2019).
+Artificial intelligence and economic growth. In Ajay Agrawal, Joshua
+Gans, and Avi Goldfarb, eds., \emph{The Economics of Artificial
+Intelligence: An Agenda}, chapter 9, pp. 237--282. University of Chicago Press.
+\href{https://www.nber.org/books-and-chapters/economics-artificial-intelligence-agenda/artificial-intelligence-and-economic-growth}{NBER chapter record}.
+
+\medskip\noindent Baumol, William J. (1967).
+Macroeconomics of Unbalanced Growth: The Anatomy of Urban Crisis.
+\emph{The American Economic Review} 57(3), 415--426.
+
+\medskip\noindent Korinek, Anton, and Donghyun Suh (2024).
+Scenarios for the transition to AGI. NBER Working Paper 32255.
+\href{https://doi.org/10.3386/w32255}{doi:10.3386/w32255}.
+
+\medskip\noindent Nordhaus, William D. (2021).
+Are we approaching an economic singularity? Information technology
+and the future of economic growth.
+\emph{American Economic Journal: Macroeconomics} 13(1), 299--332.
+\href{https://doi.org/10.1257/mac.20170105}{doi:10.1257/mac.20170105}.
+
+\medskip\noindent Zeira, Joseph (1998).
+Workers, machines, and economic growth.
+\emph{Quarterly Journal of Economics} 113(4), 1091--1117.
+\href{https://doi.org/10.1162/003355398555847}{doi:10.1162/003355398555847}.
+\end{document}

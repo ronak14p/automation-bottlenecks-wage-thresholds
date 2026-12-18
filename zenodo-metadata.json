@@ -1,0 +1,11 @@
+{
+  "title": "When Does Automation Lower Wages? Two Thresholds in a Compute Economy",
+  "version": "1.0.0",
+  "publication_date": "2026-12-17",
+  "creators": [{"name": "Patel, Ronak", "affiliation": "Avon Labs"}],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "description": "Paper I of Superintelligence and the Global Economy. This preprint derives separate labor-share and wage-collapse thresholds in a CES task economy, identifies the assignment-dependent wage impact of marginal automation, classifies compute accumulation under fixed assignment, and calculates the minimum compute dividend needed for a consumption floor. Includes Lean proofs and independent symbolic and numerical checks. The manuscript is licensed under CC BY 4.0 and original code under MIT.",
+  "keywords": ["task automation", "economic growth", "labor share", "wages", "compute capital", "formal verification"]
+}

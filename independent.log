@@ -1,0 +1,37 @@
+
+==== 1. Symbolic CES identities from primitives (Theorem 1, eq. (1)) ====
+
+==== 2. Local wage impact (Theorem 6), symbolic ====
+
+==== 3. Finite-difference prices, Euler and monotonicity (Theorem 1) ====
+
+==== 4. Fixed automation asymptotics (Theorem 2) ====
+
+==== 5. Finite-stock bounds (Theorem 3), random interior allocations ====
+random allocations checked: 400
+
+==== 6. Joint-limit phase diagram (Theorems 4-5 and power-path table) ====
+
+==== 7. Theorem 6 sign rule: finite-difference derivative and cutoff grid ====
+
+==== 8. Compute recursion (Theorem 7) ====
+random recursions: 120
+
+==== 9. Compute dividend (Theorem 8) ====
+
+==== 10. Quantitative table (numbers.tex) recomputed from primitives ====
+0.5 & 0.25 & 0.9999 & 9998 & 9.999e-05 & 0
+0.5 & 0.5 & 0.50005 & 2.5005e+07 & 0.50005 & 0
+0.5 & 0.75 & 9.999e-05 & 9998 & 0.9999 & 0
+0.5 & 1 & 1e-08 & 1 & 1 & 0
+0.5 & 1.25 & 1e-12 & 0.0001 & 1 & 9.999e-09
+2 & 0.25 & 1.005e-05 & 995 & 0.99002 & 0
+2 & 0.5 & 1e-06 & 99.995 & 0.9999 & 0
+2 & 0.75 & 1e-07 & 10 & 1 & 0
+2 & 1 & 1e-08 & 1 & 1 & 0
+2 & 1.25 & 1e-09 & 0.1 & 1 & 9e-09
+
+==== SUMMARY ====
+checks passed: 2606
+checks failed: 0
+ALL INDEPENDENT CHECKS PASSED
